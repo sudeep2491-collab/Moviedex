@@ -279,7 +279,7 @@ function detail(id){
   <div class="hero"><div class="pw">${art(m,false)}</div><div class="dt">
    <h3 id="dtitle">${esc(m.t)}</h3><div class="sub">${m.y}${m.rt?(m.kind==='tv'?' · '+m.rt+' min episodes':' · '+(m.rt>=60?Math.floor(m.rt/60)+'h ':'')+m.rt%60+'m'):''}</div>
    <div class="gl">${m.g.map(esc).join(' / ')}${m.l!=='English'?' · '+esc(m.l):''}</div>
-   <div class="chips"><span class="chip sec">${esc(m.sec)}</span>${m.col?`<button type="button" class="chip" data-col="${esc(m.col)}">${esc(m.col)} collection →</button>`:''}${m.kind==='tv'?`<span class="chip">TV series · ${m.parts} episodes</span>`:''}</div>
+   <div class="chips">${m.sec!=='Sequels & Prequels'?`<span class="chip sec">${esc(m.sec)}</span>`:''}${m.col?`<button type="button" class="chip" data-col="${esc(m.col)}">${esc(m.col)} collection →</button>`:''}${m.kind==='tv'?`<span class="chip">TV series · ${m.parts} episodes</span>`:''}</div>
    ${m.tag?`<p class="tagl">${esc(m.tag)}</p>`:''}
    ${m.d?`<div>${m.kind==='tv'?'Created by':'Directed by'} <b>${esc(m.d)}</b></div>`:''}
    ${m.cast&&m.cast.length?`<div class="cast">Starring <b>${m.cast.map(esc).join(', ')}</b></div>`:''}
