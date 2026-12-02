@@ -183,7 +183,7 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px s
     <div><label for="fr">Rating</label><select id="fr"><option value="0">All</option><option value="me">Rated by me</option><option value="notme">Not rated by me</option><option value="9">9+</option><option value="8">8+</option><option value="7">7+</option><option value="6">6+</option><option value="5">5+</option></select></div>
     <div><label for="fy">Year</label><select id="fy"><option value="">All</option></select></div>
     <div><label for="fl">Language</label><select id="fl"><option value="">All</option></select></div>
-    <div><label for="fo">Order by</label><select id="fo"><option value="added">Latest added</option><option value="title">Title</option><option value="col">Collection</option><option value="year">Year</option><option value="rating">Rating</option><option value="mine">My rating</option><option value="runtime">Runtime</option><option value="box">Box office</option><option value="size">File size</option></select></div>
+    <div><label for="fo">Order by</label><select id="fo"><option value="added">Latest added</option><option value="title">Title</option><option value="year">Year</option><option value="rating">Rating</option><option value="mine">My rating</option><option value="runtime">Runtime</option><option value="box">Box office</option><option value="size">File size</option></select></div>
   </div>
 </div></div>
 <main class="wrap">
@@ -217,7 +217,7 @@ const money=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(v>=1
 const gb=b=>b>=1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(0)+' MB';
 const qlabel=m=>m.q?(m.qe?m.q+'*':m.q):'—';
 const art=(m,lazy=true)=>m.img?`<img class="pimg" src="${esc(m.img)}" alt="" ${lazy?'loading="lazy" decoding="async"':''}>`:poster(m);
-const card=m=>`<button class="card" data-id="${esc(m.id)}" type="button" aria-label="${esc(m.t)} (${m.y})"><div class="pw">${art(m)}<span class="mr"${MY[m.id]?'':' hidden'}>★ ${MY[m.id]?MY[m.id].r:''}</span><div class="ov"><span class="star">★</span><span class="rt">${m.ir?m.ir.toFixed(1)+' / 10':(m.tv?m.tv.toFixed(1)+' / 10':'Not rated')}</span><span class="gn">${m.g.slice(0,2).map(esc).join('<br>')}</span><span class="vd">View details</span></div></div><div class="ct">${esc(m.t)}</div><div class="cy">${m.y}${m.col?` · <span class="cc">${esc(m.col)}</span>`:''}${m.kind==='tv'?' · <span class="cc">TV series</span>':''}</div></button>`;
+const card=m=>`<button class="card" data-id="${esc(m.id)}" type="button" aria-label="${esc(m.t)} (${m.y})"><div class="pw">${art(m)}<span class="mr"${MY[m.id]?'':' hidden'}>★ ${MY[m.id]?MY[m.id].r:''}</span><div class="ov"><span class="star">★</span><span class="rt">${m.ir?m.ir.toFixed(1)+' / 10':(m.tv?m.tv.toFixed(1)+' / 10':'Not rated')}</span><span class="gn">${m.g.slice(0,2).map(esc).join('<br>')}</span><span class="vd">View details</span></div></div><div class="ct">${esc(m.t)}</div><div class="cy">${m.y}${m.kind==='tv'?' · <span class="cc">TV series</span>':''}</div></button>`;
 let M=[],byId={},list=[];
 const F={q:$('#q'),fg:$('#fg'),fr:$('#fr'),fy:$('#fy'),fl:$('#fl'),fo:$('#fo')};
 const fold=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9| ]+/g,' ').replace(/ +/g,' ');
@@ -260,7 +260,7 @@ function setSec(k){if(!SECS.includes(k))k='all';SEC=k;try{localStorage.setItem('
 function apply(save=true){
   const q=fold(F.q.value.trim()),fg=F.fg.value,frv=F.fr.value,fr=+frv||0,fy=F.fy.value,fl=F.fl.value,fo=F.fo.value;
   list=M.filter(m=>(SEC==='all'||m.sec===SEC)&&(!q||m._s.includes(' '+q))&&(!fg||m.g.includes(fg))&&(frv==='me'?!!MY[m.id]:frv==='notme'?!MY[m.id]:(!fr||(m.ir||m.tv||0)>=fr))&&(!fy||(fy.includes('-')?(m.y>=+fy.split('-')[0]&&m.y<=+fy.split('-')[1]):m.y==+fy))&&(!fl||(fl==='Non-English'?m.l!=='English':m.l===fl)));
-  const S={added:(a,b)=>(b.added||0)-(a.added||0),title:(a,b)=>sortT(a.t).localeCompare(sortT(b.t)),year:(a,b)=>b.y-a.y,rating:(a,b)=>(b.ir||b.tv||0)-(a.ir||a.tv||0),runtime:(a,b)=>(b.rt||0)-(a.rt||0),size:(a,b)=>b.sz-a.sz,col:(a,b)=>(a.col||'~').localeCompare(b.col||'~')||a.y-b.y,mine:(a,b)=>((MY[b.id]||{}).r||0)-((MY[a.id]||{}).r||0)||(b.ir||0)-(a.ir||0),box:(a,b)=>(b.ww||b.us||0)-(a.ww||a.us||0)};
+  const S={added:(a,b)=>(b.added||0)-(a.added||0),title:(a,b)=>sortT(a.t).localeCompare(sortT(b.t)),year:(a,b)=>b.y-a.y,rating:(a,b)=>(b.ir||b.tv||0)-(a.ir||a.tv||0),runtime:(a,b)=>(b.rt||0)-(a.rt||0),size:(a,b)=>b.sz-a.sz,mine:(a,b)=>((MY[b.id]||{}).r||0)-((MY[a.id]||{}).r||0)||(b.ir||0)-(a.ir||0),box:(a,b)=>(b.ww||b.us||0)-(a.ww||a.us||0)};
   list.sort(S[fo]);
   $('#grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">No movies match these filters.</div>';
   const filtered=list.length!==(SEC==='all'?M.length:M.filter(m=>m.sec===SEC).length);
@@ -279,7 +279,7 @@ function detail(id){
   <div class="hero"><div class="pw">${art(m,false)}</div><div class="dt">
    <h3 id="dtitle">${esc(m.t)}</h3><div class="sub">${m.y}${m.rt?(m.kind==='tv'?' · '+m.rt+' min episodes':' · '+(m.rt>=60?Math.floor(m.rt/60)+'h ':'')+m.rt%60+'m'):''}</div>
    <div class="gl">${m.g.map(esc).join(' / ')}${m.l!=='English'?' · '+esc(m.l):''}</div>
-   <div class="chips">${m.col?`<button type="button" class="chip" data-col="${esc(m.col)}">${esc(m.col)} collection →</button>`:''}${m.kind==='tv'?`<span class="chip">TV series · ${m.parts} episodes</span>`:''}</div>
+   <div class="chips">${m.kind==='tv'?`<span class="chip">TV series · ${m.parts} episodes</span>`:''}</div>
    ${m.tag?`<p class="tagl">${esc(m.tag)}</p>`:''}
    ${m.d?`<div>${m.kind==='tv'?'Created by':'Directed by'} <b>${esc(m.d)}</b></div>`:''}
    ${m.cast&&m.cast.length?`<div class="cast">Starring <b>${m.cast.map(esc).join(', ')}</b></div>`:''}
@@ -303,7 +303,7 @@ function close(){$('#sheet').classList.remove('on');document.body.style.overflow
 const open=id=>{location.hash='m-'+id};
 const route=()=>{const h=location.hash.slice(1);h.startsWith('m-')?detail(h.slice(2)):close()};
 function init(data){
-  M=data;M.forEach(m=>{byId[m.id]=m;m._s=' '+fold([m.t,m.tm||'',m.d||'',(m.cast||[]).join(' | '),m.col||''].join(' | '))});
+  M=data;M.forEach(m=>{byId[m.id]=m;m._s=' '+fold([m.t,m.tm||'',m.d||'',(m.cast||[]).join(' | ')].join(' | '))});
   const G=[...new Set(M.flatMap(m=>m.g))].sort();F.fg.innerHTML+=G.map(g=>`<option>${esc(g)}</option>`).join('');
   const L=Object.entries(M.reduce((a,m)=>(a[m.l]=(a[m.l]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
   F.fl.innerHTML+='<option>Non-English</option>'+L.map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');
@@ -325,13 +325,13 @@ function init(data){
    `<li>Ratings, cast, taglines and plots come from TMDB and OMDb, fetched on 2 Dec 2026.</li>`,
    `<li>Box office: worldwide gross and budget from TMDB, US &amp; Canada gross from OMDb. Figures are not adjusted for inflation, and ${M.filter(m=>!m.ww&&!m.us).length} films have no box office data.</li>`].join('');
   try{const s=JSON.parse(localStorage.getItem('mlf')||'{}');for(const k in s)if(F[k])F[k].value=s[k]}catch(e){}
+  for(const k in F)if(F[k].tagName==='SELECT'&&F[k].selectedIndex<0)F[k].selectedIndex=0;
   SEC='all';apply(false);route();initRatings();
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('.card');if(c){open(c.dataset.id);return}
   const g=e.target.closest('[data-go]');if(g){open(g.dataset.go);return}
   if(e.target.id==='x'||e.target.id==='sheet'){history.replaceState(null,'',' ');close();return}
-  const cb=e.target.closest('[data-col]');if(cb){const c=cb.dataset.col;history.replaceState(null,'',' ');close();F.q.value=c;F.fo.value='col';apply();window.scrollTo({top:0,behavior:'smooth'});return}
   const rb=e.target.closest('[data-rate]');if(rb){rate(cur(),+rb.dataset.rate);return}
   if(e.target.id==='clr'){rate(cur(),0);return}
   if(e.target.id==='cp'){const t=$('#pth').textContent;navigator.clipboard?.writeText(t).then(()=>{e.target.textContent='Copied'},()=>{e.target.textContent='Select and copy'}).catch(()=>{});}
