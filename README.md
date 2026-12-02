@@ -1,4 +1,4 @@
-# My Moviedex
+# Moviedex
 
 *Curated by a cinephile, for cinephiles.*
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Moviedex</title>
+<title>Moviedex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -169,7 +169,7 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px s
 <rect y="97" width="1200" height="10" fill="#f5dd8a" opacity=".55" filter="url(#bloom)"/>
 <rect y="101" width="1200" height="2" fill="#fff3c4"/>
 </svg></div><div class="wrap top">
-  <div class="brand"><h1 class="logo"><i></i><span data-t="My Moviedex">My Moviedex</span></h1><p class="tagline">Curated by a cinephile, for cinephiles.</p></div>
+  <div class="brand"><h1 class="logo"><i></i><span data-t="Moviedex">Moviedex</span></h1><p class="tagline">Curated by a cinephile, for cinephiles.</p></div>
   <div class="stats" id="stats">Loading your collection…</div>
 </div></header>
 <div class="bar"><div class="wrap">
@@ -297,9 +297,9 @@ function detail(id){
   </div>
   <div class="nav2"><button class="btn ghost" type="button" ${pv?`data-go="${esc(pv.id)}"`:'disabled'}>← Previous</button><button class="btn ghost" type="button" ${nx?`data-go="${esc(nx.id)}"`:'disabled'}>Next →</button></div>`;
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';paintMine(id);$('#sheet').scrollTop=0;$('#x').focus();
-  document.title=m.t+" – My Moviedex";
+  document.title=m.t+" – Moviedex";
 }
-function close(){$('#sheet').classList.remove('on');document.body.style.overflow='';document.title="My Moviedex"}
+function close(){$('#sheet').classList.remove('on');document.body.style.overflow='';document.title="Moviedex"}
 const open=id=>{location.hash='m-'+id};
 const route=()=>{const h=location.hash.slice(1);h.startsWith('m-')?detail(h.slice(2)):close()};
 function init(data){
