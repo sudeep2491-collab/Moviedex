@@ -318,7 +318,6 @@ function init(data){
   $('#notes').innerHTML=[
    `<li>Two incomplete downloads (<code>.parts</code> files) sit in the top folder and can likely be deleted.</li>`,
    `<li><b>The Host</b> is in both Movies and Sequels &amp; Prequels › Korean Movies; it is listed once.</li>`,
-   `<li><b>Green Room</b> and <b>Starred Up</b> each have an older, lower-quality copy alongside the new one (Green Room (2015).mkv in the Movies folder, and the .avi in the Starred Up folder). The library shows the better copy.</li>`,
    `<li>The two History Channel series (WWII in Colour and The Vietnam War) have no TMDB entry that matches, so they use generated posters and short descriptions.</li>`,
    `<li>Million Dollar Baby and Sin City are split into two parts (CD1/CD2).</li>`,
    M.some(m=>!m.img)?`<li>${M.filter(m=>!m.img).length} films still use a generated poster: ${M.filter(m=>!m.img).map(m=>esc(m.t)).join(', ')}.</li>`:'',
