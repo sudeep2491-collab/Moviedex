@@ -287,7 +287,6 @@ function detail(id){
    <div class="mine" id="mine"><span class="bl">Your rating</span><div class="stars" role="group" aria-label="Your rating out of 10">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button type="button" data-rate="${n}" aria-label="Rate ${n} out of 10">★</button>`).join('')}</div><b class="mv" id="mv"></b><button type="button" class="clr" id="clr" hidden>Clear</button><small class="ms" id="ms"></small></div>
    <div class="scores">${m.ir?`<div class="imdb"><b>${m.ir.toFixed(1)}</b><small>IMDb${m.iv?' · '+esc(m.iv)+' votes':''}</small></div>`:''}${m.tv?`<div><b>${m.tv.toFixed(1)}</b><small>TMDB · ${m.tc.toLocaleString()} votes</small></div>`:''}${m.ms&&m.ms!=='N/A'?`<div><b>${esc(m.ms)}</b><small>Metascore</small></div>`:''}${!m.ir&&!m.tv?'<div><small>No ratings yet</small></div>':''}</div>
    ${m.bud||m.ww||m.us?`<div class="box"><span class="bl">Box office</span>${m.ww?`<div><b>${money(m.ww)}</b><small>Worldwide gross</small></div>`:''}${m.us?`<div><b>${money(m.us)}</b><small>US &amp; Canada</small></div>`:''}${m.bud?`<div><b>${money(m.bud)}</b><small>Budget</small></div>`:''}${m.bud&&m.ww?`<div class="${m.ww>=m.bud?'up':'dn'}"><b>${(m.ww/m.bud).toFixed(1)}×</b><small>Gross vs budget</small></div>`:''}</div>`:''}
-   <div class="badges">${m.missing?'<span class="badge">Video file missing</span>':`<span class="badge q">${esc(m.q)}${m.qe?' (est.)':''}</span>${m.src?`<span class="badge">${esc(m.src)}</span>`:''}${m.cod?`<span class="badge">${esc(m.cod)}</span>`:''}<span class="badge">${esc(m.fmt)}</span>${m.subs?`<span class="badge">${m.subs} subtitle file${m.subs>1?'s':''}</span>`:''}`}</div>
    <p class="syn">${esc(m.p)}</p>
    <div class="links"><a href="${m.imdb?'https://www.imdb.com/title/'+encodeURIComponent(m.imdb)+'/':'https://www.imdb.com/find/?q='+qs}" target="_blank" rel="noopener">IMDb ↗</a><a href="${m.tmdb?'https://www.themoviedb.org/movie/'+encodeURIComponent(m.tmdb):'https://www.themoviedb.org/search?query='+qs}" target="_blank" rel="noopener">TMDB ↗</a><a href="https://letterboxd.com/search/${encodeURIComponent(m.t)}/" target="_blank" rel="noopener">Letterboxd ↗</a></div>
   </div></div>
@@ -315,13 +314,12 @@ function init(data){
   $('#stats').innerHTML=`<span><b>${M.filter(m=>!m.missing).length}</b>titles</span><span><b>${Math.round(tb/1e9).toLocaleString()} GB</b>on disk</span><span><b>${Math.round(hrs)}</b>hours of viewing</span>`;
   $('#strip').innerHTML=[...M].sort((a,b)=>(b.added||0)-(a.added||0)).slice(0,10).map(card).join('');
   
-  const est=M.filter(m=>m.qe).length;
+  
   $('#notes').innerHTML=[
    `<li>Two incomplete downloads (<code>.parts</code> files) sit in the top folder and can likely be deleted.</li>`,
    `<li><b>The Host</b> is in both Movies and Sequels &amp; Prequels › Korean Movies; it is listed once.</li>`,
    `<li><b>Green Room</b> and <b>Starred Up</b> each have an older, lower-quality copy alongside the new one (Green Room (2015).mkv in the Movies folder, and the .avi in the Starred Up folder). The library shows the better copy.</li>`,
    `<li>The two History Channel series (WWII in Colour and The Vietnam War) have no TMDB entry that matches, so they use generated posters and short descriptions.</li>`,
-   `<li>${est} files have no quality tag in their name. Their quality (marked *) is estimated from file size per hour, and .avi files are treated as SD.</li>`,
    `<li>Million Dollar Baby and Sin City are split into two parts (CD1/CD2).</li>`,
    M.some(m=>!m.img)?`<li>${M.filter(m=>!m.img).length} films still use a generated poster: ${M.filter(m=>!m.img).map(m=>esc(m.t)).join(', ')}.</li>`:'',
    `<li>Ratings, cast, taglines and plots come from TMDB and OMDb, fetched on 2 Dec 2026.</li>`,
