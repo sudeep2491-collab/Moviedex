@@ -108,7 +108,7 @@ h2::before{content:"// ";color:var(--m)}
 .mine .mv{font:900 22px/1 Orbitron,sans-serif;color:var(--y);min-width:3ch}
 .mine .clr{min-height:44px;padding:0 12px;background:none;border:1px solid var(--line);color:var(--mute);font:700 11px/1 Orbitron,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .mine .clr:hover{border-color:var(--m);color:var(--m)}
-.wb{position:absolute;right:8px;bottom:8px;z-index:4;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 system-ui,sans-serif;background:rgba(8,7,5,.72);border:2px solid rgba(245,221,138,.55);color:transparent;cursor:pointer;transition:transform .1s,background .1s}
+.wb{position:absolute;right:8px;bottom:8px;z-index:4;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 17px/1 system-ui,sans-serif;background:rgba(8,7,5,.72);border:2px solid rgba(245,221,138,.55);color:var(--c);cursor:pointer;transition:transform .1s,background .1s}
 .wb:hover{transform:scale(1.12);border-color:var(--c)}
 .wb.on{background:var(--y);border-color:var(--y);color:#0a0a0f;box-shadow:0 0 12px rgba(212,175,55,.6)}
 .cy .ag{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid rgba(212,175,55,.5);color:var(--c);font:700 10px/1.4 Orbitron,sans-serif;letter-spacing:.5px;vertical-align:1px}
@@ -229,7 +229,7 @@ const money=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(v>=1
 const gb=b=>b>=1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(0)+' MB';
 const qlabel=m=>m.q?(m.qe?m.q+'*':m.q):'—';
 const art=(m,lazy=true)=>m.img?`<img class="pimg" src="${esc(m.img)}" alt="" ${lazy?'loading="lazy" decoding="async"':''}>`:poster(m);
-const card=m=>`<button class="card" data-id="${esc(m.id)}" type="button" aria-label="${esc(m.t)} (${m.y})"><div class="pw">${art(m)}<span class="mr"${MY[m.id]?'':' hidden'}>★ ${MY[m.id]?MY[m.id].r:''}</span><span class="wb${WS[m.id]?' on':''}" title="${WS[m.id]?'Watched (click to undo)':'To watch (click to mark watched)'}" aria-hidden="true">✓</span><div class="ov"><span class="star">★</span><span class="rt">${m.ir?m.ir.toFixed(1)+' / 10':(m.tv?m.tv.toFixed(1)+' / 10':'Not rated')}</span><span class="gn">${m.g.slice(0,2).map(esc).join('<br>')}</span><span class="vd">View details</span></div></div><div class="ct">${esc(m.t)}</div><div class="cy">${m.y}${m.mp?`<span class="ag">${esc(m.mp)}</span>`:''}</div></button>`;
+const card=m=>`<button class="card" data-id="${esc(m.id)}" type="button" aria-label="${esc(m.t)} (${m.y})"><div class="pw">${art(m)}<span class="mr"${MY[m.id]?'':' hidden'}>★ ${MY[m.id]?MY[m.id].r:''}</span><span class="wb${WS[m.id]?' on':''}" title="${WS[m.id]?'Watched (click to undo)':'To watch (click to mark watched)'}" aria-hidden="true">${WS[m.id]?'✓':'+'}</span><div class="ov"><span class="star">★</span><span class="rt">${m.ir?m.ir.toFixed(1)+' / 10':(m.tv?m.tv.toFixed(1)+' / 10':'Not rated')}</span><span class="gn">${m.g.slice(0,2).map(esc).join('<br>')}</span><span class="vd">View details</span></div></div><div class="ct">${esc(m.t)}</div><div class="cy">${m.y}${m.mp?`<span class="ag">${esc(m.mp)}</span>`:''}</div></button>`;
 let M=[],byId={},list=[];
 const F={q:$('#q'),fg:$('#fg'),fr:$('#fr'),fy:$('#fy'),fa:$('#fa'),fw:$('#fw'),fl:$('#fl'),fo:$('#fo')};
 const fold=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9| ]+/g,' ').replace(/ +/g,' ');
@@ -241,11 +241,11 @@ function saveLocal(){try{localStorage.setItem('myratings',JSON.stringify(MY));lo
 function paintMine(id){const box=$('#mine');if(!box||!id)return;const r=(MY[id]||{}).r||0,w=!!WS[id];
   box.querySelectorAll('[data-rate]').forEach(b=>{b.classList.toggle('on',+b.dataset.rate<=r);b.setAttribute('aria-pressed',+b.dataset.rate===r)});
   $('#mv').textContent=r?r+'/10':'';$('#clr').hidden=!r;
-  const wt=$('#wt');if(wt){wt.setAttribute('aria-pressed',w);wt.innerHTML=w?'✓ Watched':'◯ Mark as watched'}
+  const wt=$('#wt');if(wt){wt.setAttribute('aria-pressed',w);wt.innerHTML=w?'✓ Watched':'+ Mark as watched'}
   $('#ms').textContent=RLOCAL?'Saved in this browser only.':(r||w?'Saved to your account. Tip: press 1–9 or 0 (for 10) to rate, W for watched.':'Tap a star, or press 1–9 or 0 (for 10). Press W to mark watched.')}
 function refreshMine(){document.querySelectorAll('.card').forEach(c=>{const id=c.dataset.id,v=MY[id],b=c.querySelector('.mr'),wb=c.querySelector('.wb');
     if(b){b.hidden=!v;b.textContent=v?'★ '+v.r:''}
-    if(wb){wb.classList.toggle('on',!!WS[id]);wb.title=WS[id]?'Watched (click to undo)':'To watch (click to mark watched)'}});
+    if(wb){wb.classList.toggle('on',!!WS[id]);wb.textContent=WS[id]?'✓':'+';wb.title=WS[id]?'Watched (click to undo)':'To watch (click to mark watched)'}});
   if(['me','notme'].includes(F.fr.value)||F.fw.value||F.fo.value==='mine')apply(false);else setDesc();
   paintMine(cur())}
 async function sync(id,prev){
@@ -306,7 +306,7 @@ function detail(id){
    ${m.tag?`<p class="tagl">${esc(m.tag)}</p>`:''}
    ${m.d?`<div>${m.kind==='tv'?'Created by':'Directed by'} <b>${esc(m.d)}</b></div>`:''}
    ${m.cast&&m.cast.length?`<div class="cast">Starring <b>${m.cast.map(esc).join(', ')}</b></div>`:''}
-   <div class="mine" id="mine"><button type="button" class="wt" id="wt" aria-pressed="false">◯ Mark as watched</button><span class="bl">Your rating</span><div class="stars" role="group" aria-label="Your rating out of 10">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button type="button" data-rate="${n}" aria-label="Rate ${n} out of 10">★</button>`).join('')}</div><b class="mv" id="mv"></b><button type="button" class="clr" id="clr" hidden>Clear</button><small class="ms" id="ms"></small></div>
+   <div class="mine" id="mine"><button type="button" class="wt" id="wt" aria-pressed="false">+ Mark as watched</button><span class="bl">Your rating</span><div class="stars" role="group" aria-label="Your rating out of 10">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button type="button" data-rate="${n}" aria-label="Rate ${n} out of 10">★</button>`).join('')}</div><b class="mv" id="mv"></b><button type="button" class="clr" id="clr" hidden>Clear</button><small class="ms" id="ms"></small></div>
    <div class="scores">${m.ir?`<div class="imdb"><b>${m.ir.toFixed(1)}</b><small>IMDb${m.iv?' · '+esc(m.iv)+' votes':''}</small></div>`:''}${m.tv?`<div><b>${m.tv.toFixed(1)}</b><small>TMDB · ${m.tc.toLocaleString()} votes</small></div>`:''}${m.ms&&m.ms!=='N/A'?`<div><b>${esc(m.ms)}</b><small>Metascore</small></div>`:''}${!m.ir&&!m.tv?'<div><small>No ratings yet</small></div>':''}</div>
    ${m.bud||m.ww||m.us?`<div class="box"><span class="bl">Box office</span>${m.ww?`<div><b>${money(m.ww)}</b><small>Worldwide gross</small></div>`:''}${m.us?`<div><b>${money(m.us)}</b><small>US &amp; Canada</small></div>`:''}${m.bud?`<div><b>${money(m.bud)}</b><small>Budget</small></div>`:''}${m.bud&&m.ww?`<div class="${m.ww>=m.bud?'up':'dn'}"><b>${(m.ww/m.bud).toFixed(1)}×</b><small>Gross vs budget</small></div>`:''}</div>`:''}
    <p class="syn">${esc(m.p)}</p>
