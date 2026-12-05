@@ -114,6 +114,7 @@ h2::before{content:"// ";color:var(--m)}
 .cy .ag{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid rgba(212,175,55,.5);color:var(--c);font:700 10px/1.4 Orbitron,sans-serif;letter-spacing:.5px;vertical-align:1px}
 .sub .ag{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid var(--y);color:var(--y);font:700 12px/1.3 Orbitron,sans-serif;letter-spacing:1px;vertical-align:2px}
 .wt{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--y);color:var(--y);font:700 12px/1 Orbitron,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.wt .wi{font:700 28px/1 system-ui,sans-serif;margin-top:-3px}
 .wt:hover{background:rgba(212,175,55,.12)}
 .wt[aria-pressed="true"]{background:var(--y);color:#0a0a0f;box-shadow:0 0 14px rgba(212,175,55,.45)}
 .mine .ms{flex-basis:100%;color:var(--mute);font-size:13px;letter-spacing:.5px}
@@ -241,7 +242,7 @@ function saveLocal(){try{localStorage.setItem('myratings',JSON.stringify(MY));lo
 function paintMine(id){const box=$('#mine');if(!box||!id)return;const r=(MY[id]||{}).r||0,w=!!WS[id];
   box.querySelectorAll('[data-rate]').forEach(b=>{b.classList.toggle('on',+b.dataset.rate<=r);b.setAttribute('aria-pressed',+b.dataset.rate===r)});
   $('#mv').textContent=r?r+'/10':'';$('#clr').hidden=!r;
-  const wt=$('#wt');if(wt){wt.setAttribute('aria-pressed',w);wt.innerHTML=w?'✓ Watched':'+ Mark as watched'}
+  const wt=$('#wt');if(wt){wt.setAttribute('aria-pressed',w);wt.innerHTML=w?'<span class="wi">✓</span>Watched':'<span class="wi">+</span>Mark as watched'}
   $('#ms').textContent=RLOCAL?'Saved in this browser only.':(r||w?'Saved to your account. Tip: press 1–9 or 0 (for 10) to rate, W for watched.':'Tap a star, or press 1–9 or 0 (for 10). Press W to mark watched.')}
 function refreshMine(){document.querySelectorAll('.card').forEach(c=>{const id=c.dataset.id,v=MY[id],b=c.querySelector('.mr'),wb=c.querySelector('.wb');
     if(b){b.hidden=!v;b.textContent=v?'★ '+v.r:''}
@@ -306,7 +307,7 @@ function detail(id){
    ${m.tag?`<p class="tagl">${esc(m.tag)}</p>`:''}
    ${m.d?`<div>${m.kind==='tv'?'Created by':'Directed by'} <b>${esc(m.d)}</b></div>`:''}
    ${m.cast&&m.cast.length?`<div class="cast">Starring <b>${m.cast.map(esc).join(', ')}</b></div>`:''}
-   <div class="mine" id="mine"><button type="button" class="wt" id="wt" aria-pressed="false">+ Mark as watched</button><span class="bl">Your rating</span><div class="stars" role="group" aria-label="Your rating out of 10">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button type="button" data-rate="${n}" aria-label="Rate ${n} out of 10">★</button>`).join('')}</div><b class="mv" id="mv"></b><button type="button" class="clr" id="clr" hidden>Clear</button><small class="ms" id="ms"></small></div>
+   <div class="mine" id="mine"><button type="button" class="wt" id="wt" aria-pressed="false"><span class="wi">+</span>Mark as watched</button><span class="bl">Your rating</span><div class="stars" role="group" aria-label="Your rating out of 10">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button type="button" data-rate="${n}" aria-label="Rate ${n} out of 10">★</button>`).join('')}</div><b class="mv" id="mv"></b><button type="button" class="clr" id="clr" hidden>Clear</button><small class="ms" id="ms"></small></div>
    <div class="scores">${m.ir?`<div class="imdb"><b>${m.ir.toFixed(1)}</b><small>IMDb${m.iv?' · '+esc(m.iv)+' votes':''}</small></div>`:''}${m.tv?`<div><b>${m.tv.toFixed(1)}</b><small>TMDB · ${m.tc.toLocaleString()} votes</small></div>`:''}${m.ms&&m.ms!=='N/A'?`<div><b>${esc(m.ms)}</b><small>Metascore</small></div>`:''}${!m.ir&&!m.tv?'<div><small>No ratings yet</small></div>':''}</div>
    ${m.bud||m.ww||m.us?`<div class="box"><span class="bl">Box office</span>${m.ww?`<div><b>${money(m.ww)}</b><small>Worldwide gross</small></div>`:''}${m.us?`<div><b>${money(m.us)}</b><small>US &amp; Canada</small></div>`:''}${m.bud?`<div><b>${money(m.bud)}</b><small>Budget</small></div>`:''}${m.bud&&m.ww?`<div class="${m.ww>=m.bud?'up':'dn'}"><b>${(m.ww/m.bud).toFixed(1)}×</b><small>Gross vs budget</small></div>`:''}</div>`:''}
    <p class="syn">${esc(m.p)}</p>
