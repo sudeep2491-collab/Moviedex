@@ -28,6 +28,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;b
 @keyframes pscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .pshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.93) 0%,rgba(5,4,3,.72) 38%,rgba(5,4,3,.38) 70%,rgba(5,4,3,.6) 100%),linear-gradient(180deg,rgba(5,4,3,.35),rgba(5,4,3,0) 40%,rgba(5,4,3,.55));box-shadow:inset 0 -2px 0 #d4af37,inset 0 -14px 18px -12px rgba(245,221,138,.45)}
 @media(prefers-reduced-motion:reduce){.prow{animation:none}}
+header .top{flex-direction:column;align-items:flex-start;gap:14px;padding-block:26px 34px}
+header .top .stats{margin-left:0;margin-top:0;align-self:flex-start}
+@media(max-width:520px){header .top{padding-bottom:30px}}
 
 .hz{animation:hzr 3.5s cubic-bezier(.55,0,1,.45) infinite;opacity:0}
 @keyframes hzr{0%{transform:translateY(0);opacity:0;stroke-width:.6}15%{opacity:.7}100%{transform:translateY(70px);opacity:1;stroke-width:1.6}}
