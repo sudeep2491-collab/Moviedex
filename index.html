@@ -28,6 +28,65 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;b
 @keyframes pscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .pshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.82) 0%,rgba(5,4,3,.55) 36%,rgba(5,4,3,.12) 68%,rgba(5,4,3,.3) 100%),linear-gradient(180deg,rgba(5,4,3,.2),rgba(5,4,3,0) 40%,rgba(5,4,3,.4));box-shadow:inset 0 -2px 0 #d4af37,inset 0 -14px 18px -12px rgba(245,221,138,.45)}
 @media(prefers-reduced-motion:reduce){.prow{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#play.btn{background:transparent;color:var(--y);box-shadow:inset 0 0 0 2px var(--y)}
+#play.btn:hover{background:rgba(212,175,55,.12);box-shadow:inset 0 0 0 2px var(--c),4px 0 0 var(--m)}
+.tq{position:fixed;inset:0;z-index:30;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(5,4,3,.9);backdrop-filter:blur(5px);padding:clamp(0px,4vw,40px) 12px}
+.tq.on{display:flex}
+.tqbox{position:relative;width:min(760px,100%);background:linear-gradient(180deg,#15120b,#0b0906);border:1px solid var(--line);border-top:3px solid var(--y);padding:clamp(18px,3.5vw,34px);box-shadow:0 0 40px rgba(212,175,55,.12)}
+.tqx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid var(--line);background:#0a0806;color:var(--ink);font-size:20px;cursor:pointer}
+.tqx:hover{border-color:var(--y);color:var(--y)}
+.tqh{font:900 clamp(22px,4vw,32px)/1.1 Orbitron,sans-serif;letter-spacing:2px;color:var(--y);text-transform:uppercase;margin:0 50px 6px 0}
+.tqs{color:var(--mute);margin:0 0 18px;font-size:16px}
+.tqrules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.tqrules div{border:1px solid var(--line);padding:12px;text-align:center;background:#0a0806}
+.tqrules b{display:block;font:900 26px/1 Orbitron,sans-serif;color:var(--c);margin-bottom:6px}
+.tqrules span{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.tqtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 14px/1 Orbitron,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:0 50px 12px 0}
+.tqtop b{color:var(--y);font-size:18px}
+.tqbar{height:10px;background:#1d190f;border:1px solid var(--line);margin-bottom:20px;overflow:hidden}
+.tqbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0202e,var(--y) 40%,var(--c));transform-origin:left;transform:scaleX(1)}
+.tqbar i.run{transition:transform 5s linear;transform:scaleX(0)}
+.tqsec{font:900 15px/1 Orbitron,sans-serif;color:var(--c);min-width:2.5em;text-align:right}
+.tqsec.low{color:#ff4d5a}
+.tqq{font:700 clamp(20px,3.2vw,26px)/1.3 Rajdhani,sans-serif;color:#fff4d0;margin:0 0 16px}
+.tqq em{font-style:normal;color:var(--y)}
+.tqimg{display:block;width:150px;aspect-ratio:2/3;object-fit:cover;margin:0 auto 18px;border:1px solid var(--line);filter:blur(14px) grayscale(.4);transition:filter 5s linear}
+.tqimg.go{filter:blur(4px) grayscale(0)}
+.tqimg.show{filter:none;transition:filter .2s}
+.tqopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tqo{min-height:58px;padding:10px 14px 10px 46px;position:relative;text-align:left;background:#0a0806;border:1px solid var(--line);color:var(--ink);font:600 17px/1.25 Rajdhani,sans-serif;cursor:pointer;clip-path:var(--cut)}
+.tqo::before{content:attr(data-k);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--m);color:var(--y);font:700 12px/1 Orbitron,sans-serif}
+.tqo:hover:not(:disabled){border-color:var(--y);background:#14110a}
+.tqo:disabled{cursor:default}
+.tqo.ok{background:#16381c;border-color:#3fbf5a;color:#eaffea}
+.tqo.ok::before{content:"✓";border-color:#3fbf5a;color:#7dff98}
+.tqo.bad{background:#3a1013;border-color:#e0202e;color:#ffe1e3}
+.tqo.bad::before{content:"✕";border-color:#e0202e;color:#ff7c86}
+.tqfb{min-height:26px;margin:14px 0 0;font:700 16px/1.3 Rajdhani,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.tqfb.ok{color:#7dff98}.tqfb.bad{color:#ff7c86}
+.tqbig{font:900 clamp(54px,12vw,96px)/1 Orbitron,sans-serif;color:var(--y);text-align:center;margin:6px 0 4px;text-shadow:0 0 24px rgba(212,175,55,.4)}
+.tqbig small{font-size:.35em;color:var(--mute)}
+.tqmsg{text-align:center;color:var(--c);font:700 18px/1.3 Rajdhani,sans-serif;letter-spacing:1px;text-transform:uppercase;margin:0 0 20px}
+.tqact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+.tqlb{margin-top:22px}
+.tqlb h3{font:900 15px/1 Orbitron,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin:0 0 10px}
+.tqlb ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.tqlb li{counter-increment:r;display:grid;grid-template-columns:40px 1fr auto auto;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:16px}
+.tqlb li::before{content:counter(r);font:900 14px/1 Orbitron,sans-serif;color:var(--mute)}
+.tqlb li:nth-child(1)::before{content:"🏆";font-size:18px}
+.tqlb li:nth-child(1){background:rgba(212,175,55,.1)}
+.tqlb li.me{box-shadow:inset 3px 0 0 var(--y)}
+.tqlb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.tqlb .pt{font:900 16px/1 Orbitron,sans-serif;color:var(--y)}
+.tqlb .dt{color:var(--mute);font-size:13px}
+.tqlb .empty{color:var(--mute);padding:10px 0}
+.tqname{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 6px}
+.tqname input{flex:1 1 220px;max-width:320px;height:48px;padding:0 14px;background:#050403;border:1px solid var(--line);border-left:4px solid var(--y);color:var(--ink);font-size:17px}
+.tqnote{color:var(--mute);font-size:13px;text-align:center;margin:8px 0 0}
+@media(max-width:560px){.tqopts{grid-template-columns:1fr}.tqrules b{font-size:20px}.tqlb li{grid-template-columns:32px 1fr auto}.tqlb .dt{display:none}}
+@media(prefers-reduced-motion:reduce){.tqimg{transition:none}}
+
 header .top{flex-direction:column;align-items:flex-start;gap:14px;padding-block:26px 34px}
 header .top .tagline{margin-left:0}
 header .top .stats{margin-left:0;margin-top:0;align-self:flex-start}
@@ -191,6 +250,7 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px s
     <input id="q" type="search" placeholder="Search by title, director or actor" autocomplete="off" aria-label="Search">
     <button class="btn" type="submit">Search</button>
     <button class="btn ghost" type="button" id="rand">Surprise me</button>
+    <button class="btn" type="button" id="play">▶ Play trivia</button>
   </form>
   <div class="filters">
     <div><label for="fg">Genre</label><select id="fg"><option value="">All</option></select></div>
@@ -376,6 +436,98 @@ $('#reset').addEventListener('click',()=>{F.q.value='';['fg','fy','fa','fw','fl'
 $('#rand').addEventListener('click',()=>{const p=list.length?list:M;open(p[Math.floor(Math.random()*p.length)].id)});
 window.addEventListener('hashchange',route);
 fetch('movies.json').then(r=>r.json()).then(init).catch(()=>{$('#grid').innerHTML='<div class="empty">Could not load the movie list.</div>'});
+/* ---------- Trivia ---------- */
+const TQ={N:20,PTS:5,SECS:5};let TG=null,TDB=null,TUSER=null,TUID=null,TLB=[],TLBsub=false;
+const tsh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tpick=(arr,n,ok)=>{const out=[];for(const x of tsh(arr)){if(out.length>=n)break;if(ok(x,out))out.push(x)}return out.length===n?out:null};
+const TFILMS=()=>M.filter(m=>m.kind!=='tv');
+const TGEN={
+ director(m,F){if(!m.d)return null;const ds=[...new Set(F.map(x=>x.d).filter(d=>d&&d!==m.d&&!d.includes(m.d)&&!m.d.includes(d)))];const w=tpick(ds,3,()=>true);if(!w)return null;
+   return{q:`Who directed <em>${esc(m.t)}</em> (${m.y})?`,a:m.d,o:[m.d,...w]}},
+ year(m){const ys=new Set();for(const x of tsh([-9,-7,-5,-4,-3,-2,2,3,4,5,7,9])){const v=m.y+x;if(v<=2026&&v>=1915)ys.add(v);if(ys.size===3)break}if(ys.size<3)return null;
+   return{q:`In which year was <em>${esc(m.t)}</em> released?`,a:String(m.y),o:[String(m.y),...[...ys].map(String)]}},
+ byDirector(m,F){if(!m.d)return null;if(F.filter(x=>x.d===m.d).length<1)return null;const w=tpick(F,3,(x,o)=>x.d&&!x.d.includes(m.d)&&!m.d.includes(x.d)&&x.t!==m.t&&!o.some(y=>y.t===x.t));if(!w)return null;
+   return{q:`Which of these films was directed by <em>${esc(m.d)}</em>?`,a:m.t,o:[m.t,...w.map(x=>x.t)]}},
+ cast(m,F){if(!m.cast||m.cast.length<2)return null;const lead=m.cast[0],mine=new Set(m.cast);const pool=[...new Set(F.filter(x=>x.cast&&x.cast[0]&&!mine.has(x.cast[0])).map(x=>x.cast[0]))];const w=tpick(pool,3,()=>true);if(!w)return null;
+   return{q:`Who starred in <em>${esc(m.t)}</em> (${m.y})?`,a:lead,o:[lead,...w]}},
+ poster(m,F){if(!m.img)return null;const w=tpick(F,3,(x,o)=>x.t!==m.t&&!o.some(y=>y.t===x.t));if(!w)return null;
+   return{q:`Name this film from its poster.`,img:m.img,a:m.t,o:[m.t,...w.map(x=>x.t)]}},
+ tagline(m,F){if(!m.tag||m.tag.length>110)return null;const words=m.t.toLowerCase().split(/\W+/).filter(w=>w.length>3);if(words.some(w=>m.tag.toLowerCase().includes(w)))return null;const w=tpick(F,3,(x,o)=>x.t!==m.t&&!o.some(y=>y.t===x.t));if(!w)return null;
+   return{q:`Which film's tagline is <em>“${esc(m.tag)}”</em>`,a:m.t,o:[m.t,...w.map(x=>x.t)]}},
+ imdb(m,F){if(!m.ir)return null;const w=tpick(F.filter(x=>x.ir&&x.ir<=m.ir-0.3),3,(x,o)=>x.t!==m.t&&!o.some(y=>y.t===x.t));if(!w)return null;
+   return{q:`Which of these films has the <em>highest IMDb rating</em>?`,a:m.t,o:[m.t,...w.map(x=>x.t)],note:`${m.t}: ${m.ir}`}},
+ boxoffice(m,F){if(!m.ww||m.ww<5e7)return null;const w=tpick(F.filter(x=>x.ww&&x.ww*1.4<m.ww),3,(x,o)=>x.t!==m.t&&!o.some(y=>y.t===x.t));if(!w)return null;
+   return{q:`Which of these films earned the <em>most at the worldwide box office</em>?`,a:m.t,o:[m.t,...w.map(x=>x.t)],note:`${m.t}: ${money(m.ww)}`}},
+ oldest(m,F){const w=tpick(F.filter(x=>x.y>=m.y+3),3,(x,o)=>x.t!==m.t&&!o.some(y=>y.t===x.t||y.y===x.y));if(!w)return null;
+   return{q:`Which of these films came out <em>first</em>?`,a:m.t,o:[m.t,...w.map(x=>x.t)],note:`${m.t}: ${m.y}`}},
+ longest(m,F){if(!m.rt||m.rt<100)return null;const w=tpick(F.filter(x=>x.rt&&x.rt<=m.rt-12),3,(x,o)=>x.t!==m.t&&!o.some(y=>y.t===x.t));if(!w)return null;
+   return{q:`Which of these films has the <em>longest running time</em>?`,a:m.t,o:[m.t,...w.map(x=>x.t)],note:`${m.t}: ${Math.floor(m.rt/60)}h ${m.rt%60}m`}}
+};
+const TMIX=['director','director','year','byDirector','cast','cast','poster','poster','tagline','imdb','boxoffice','oldest','longest'];
+function tBuild(){const F=TFILMS(),used=new Set(),qs=[];let guard=0;
+  while(qs.length<TQ.N&&guard++<2000){const type=TMIX[Math.floor(Math.random()*TMIX.length)];if(qs.length>=2&&qs[qs.length-1].type===type&&qs[qs.length-2].type===type)continue;
+    const m=F[Math.floor(Math.random()*F.length)];if(used.has(m.id))continue;const q=TGEN[type](m,F);if(!q||new Set(q.o).size!==4)continue;
+    used.add(m.id);q.type=type;q.id=m.id;q.o=tsh(q.o);qs.push(q)}return qs}
+const tbox=()=>$('#tqbox');
+function tOpen(){$('#tq').classList.add('on');document.body.style.overflow='hidden';tHome();tInitLB()}
+function tClose(){tStop();TG=null;$('#tq').classList.remove('on');if(!$('#sheet').classList.contains('on'))document.body.style.overflow='';$('#play').focus()}
+function tStop(){if(TG){clearTimeout(TG.timer);clearInterval(TG.tick);clearTimeout(TG.next)}}
+const TX='<button type="button" class="tqx" id="tqx" aria-label="Close trivia">✕</button>';
+function tHome(){tbox().innerHTML=`${TX}<h2 class="tqh" id="tqt">Movie trivia</h2><p class="tqs">Twenty questions, all drawn from the films in this library. Pick an answer before the clock runs out.</p>
+ <div class="tqrules"><div><b>${TQ.N}</b><span>Questions</span></div><div><b>${TQ.SECS}s</b><span>Per question</span></div><div><b>${TQ.PTS}</b><span>Points each</span></div></div>
+ <div class="tqact"><button type="button" class="btn" id="tqgo">Start game</button></div><p class="tqnote">Keys 1–4 pick an answer. Esc quits.</p>
+ <div class="tqlb" id="tqlb"></div>`;tLB();$('#tqgo').focus()}
+function tStart(){TG={qs:tBuild(),i:0,score:0,right:0,lock:false};tQ()}
+function tQ(){const g=TG,q=g.qs[g.i];g.lock=false;
+ tbox().innerHTML=`${TX}<div class="tqtop"><span>Question <b>${g.i+1}</b> / ${TQ.N}</span><span class="tqsec" id="tqsec" aria-live="off">${TQ.SECS}s</span><span>Score <b id="tqsc">${g.score}</b></span></div>
+ <div class="tqbar" aria-hidden="true"><i id="tqbi"></i></div><p class="tqq" id="tqt">${q.q}</p>${q.img?`<img class="tqimg" id="tqimg" src="${esc(q.img)}" alt="Blurred film poster">`:''}
+ <div class="tqopts" role="group" aria-labelledby="tqt">${q.o.map((o,k)=>`<button type="button" class="tqo" data-k="${k+1}" data-i="${k}">${esc(o)}</button>`).join('')}</div><p class="tqfb" id="tqfb" aria-live="polite"></p>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('#tqbi');if(b)b.classList.add('run');const im=$('#tqimg');if(im)im.classList.add('go')}));
+ const t0=Date.now();g.tick=setInterval(()=>{const s=Math.max(0,TQ.SECS-(Date.now()-t0)/1000),el=$('#tqsec');if(el){el.textContent=Math.ceil(s)+'s';el.classList.toggle('low',s<=2)}},100);
+ g.timer=setTimeout(()=>tAnswer(-1),TQ.SECS*1000);const f=tbox().querySelector('.tqo');if(f)f.focus({preventScroll:true})}
+function tAnswer(k){const g=TG;if(!g||g.lock)return;g.lock=true;clearTimeout(g.timer);clearInterval(g.tick);const q=g.qs[g.i],bs=[...tbox().querySelectorAll('.tqo')];
+ const ok=k>=0&&q.o[k]===q.a;if(ok){g.score+=TQ.PTS;g.right++}
+ bs.forEach((b,i)=>{b.disabled=true;if(q.o[i]===q.a)b.classList.add('ok');else if(i===k)b.classList.add('bad')});
+ const bar=$('#tqbi');if(bar){const w=getComputedStyle(bar).transform;bar.classList.remove('run');bar.style.transform=w}
+ const im=$('#tqimg');if(im)im.classList.add('show');
+ const fb=$('#tqfb');fb.className='tqfb '+(ok?'ok':'bad');fb.textContent=(ok?`Correct! +${TQ.PTS}`:(k<0?'Time\u2019s up! ':'Wrong. ')+'Answer: '+q.a)+(q.note&&!ok?' ('+q.note.split(': ').pop()+')':q.note?' · '+q.note.split(': ').pop():'');
+ $('#tqsc').textContent=g.score;
+ g.next=setTimeout(()=>{g.i++;g.i<TQ.N?tQ():tEnd()},ok?1100:1900)}
+function tMsg(s){return s===100?'Flawless. A true cinephile.':s>=80?'Excellent — you know this library.':s>=60?'Solid run.':s>=40?'Not bad. Time for a rewatch?':'Tough round. Try again!'}
+async function tEnd(){const g=TG,local=!TDB||!TUID;
+ tbox().innerHTML=`${TX}<h2 class="tqh" id="tqt">Game over</h2><div class="tqbig">${g.score}<small> / ${TQ.N*TQ.PTS}</small></div><p class="tqmsg">${g.right} of ${TQ.N} correct · ${tMsg(g.score)}</p>
+ ${local?`<form class="tqname" id="tqnf"><label class="sr" for="tqn">Your name</label><input id="tqn" maxlength="24" placeholder="Your name for the leaderboard" autocomplete="nickname"><button class="btn" type="submit">Save score</button></form>`:'<p class="tqnote" id="tqsv">Saving your score…</p>'}
+ <div class="tqact"><button type="button" class="btn" id="tqgo">Play again</button></div><div class="tqlb" id="tqlb"></div>`;
+ tLB();if(local){const n=$('#tqn');try{n.value=localStorage.getItem('trivia_name')||''}catch(e){}n.focus()}else{$('#tqgo').focus();tSaveDB(g.score,g.right)}}
+async function tSaveDB(score,right){const sv=$('#tqsv');try{const ref=TDB.doc('scores/'+TUID),cur=await ref.get(),d=cur&&cur.exists?cur.data()||{}:{};const prev=typeof d.best==='number'?d.best:-1;
+   const o={best:Math.max(prev,score),right:score>prev?right:(d.right||0),at:score>prev?Date.now():(d.at||Date.now()),plays:(d.plays||0)+1,last:score,lastAt:Date.now()};await ref.set(o);
+   if(sv)sv.textContent=score>prev?(prev>=0?'New personal best! Saved to the leaderboard.':'Saved to the leaderboard.'):`Your best is still ${prev}.`}
+ catch(e){if(sv)sv.textContent='Could not save your score. '+(e&&e.code==='quota_exceeded'?'Storage is full.':'Try again later.')}}
+function tLocalLB(){try{return JSON.parse(localStorage.getItem('trivia_scores')||'[]')||[]}catch(e){return[]}}
+function tSaveLocal(name,score,right){const a=tLocalLB();a.push({name,score,right,at:Date.now()});a.sort((x,y)=>y.score-x.score||x.at-y.at);try{localStorage.setItem('trivia_scores',JSON.stringify(a.slice(0,10)));localStorage.setItem('trivia_name',name)}catch(e){}}
+async function tInitLB(){if(TLBsub)return;TLBsub=true;try{const C=window.claude;if(!C||!C.use)return;const [u,db]=await Promise.all([C.use('user'),C.use('db')]);if(!u||!db)return;TUSER=u;TUID=await u.id();TDB=db;
+  const t=setTimeout(()=>{const l=$('#tqlb .empty');if(l)l.textContent='The leaderboard can\u2019t be reached right now.'},10000);
+  db.collection('scores').onSnapshot(async snap=>{clearTimeout(t);TLB=snap.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>typeof x.best==='number').sort((a,b)=>b.best-a.best||(a.at||0)-(b.at||0)).slice(0,10);tLB()},e=>{clearTimeout(t);TDB=null;tLB()})}catch(e){}}
+async function tLB(){const el=$('#tqlb');if(!el)return;const fmt=ts=>ts?new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
+ if(TDB&&TUID){let names={};try{names=await TUSER.profiles(TLB.map(x=>x.id))||{}}catch(e){}
+   el.innerHTML='<h3>High scores</h3><ol></ol>';const ol=el.querySelector('ol');
+   if(!TLB.length){ol.outerHTML='<p class="empty">No scores yet. Be the first!</p>';return}
+   TLB.forEach(x=>{const li=document.createElement('li');if(x.id===TUID)li.className='me';const n=document.createElement('span');n.className='nm';n.textContent=((names[x.id]||{}).name||'Someone')+(x.id===TUID?' (you)':'');
+     const p=document.createElement('span');p.className='pt';p.textContent=x.best;const d=document.createElement('span');d.className='dt';d.textContent=fmt(x.at);li.append(n,d,p);ol.append(li)});return}
+ const a=tLocalLB();el.innerHTML='<h3>High scores <span style="color:var(--mute);font-size:11px;letter-spacing:1px">· this browser</span></h3><ol></ol>';const ol=el.querySelector('ol');
+ if(!a.length){ol.outerHTML='<p class="empty">No scores yet. Be the first!</p>';return}
+ a.forEach(x=>{const li=document.createElement('li');const n=document.createElement('span');n.className='nm';n.textContent=x.name||'Anonymous';const p=document.createElement('span');p.className='pt';p.textContent=x.score;const d=document.createElement('span');d.className='dt';d.textContent=fmt(x.at);li.append(n,d,p);ol.append(li)})}
+document.addEventListener('click',e=>{if(!$('#tq').classList.contains('on'))return;const t=e.target;
+ if(t.closest('#tqx')){tClose();return}if(t.closest('#tqgo')){tStart();return}const o=t.closest('.tqo');if(o){tAnswer(+o.dataset.i);return}
+ if(t.id==='tq'){tClose()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='tqnf')return;e.preventDefault();const n=($('#tqn').value||'').trim().slice(0,24)||'Anonymous';if(TG&&!TG.saved){TG.saved=true;tSaveLocal(n,TG.score,TG.right)}e.target.innerHTML='<p class="tqnote">Saved!</p>';tLB();$('#tqgo').focus()});
+document.addEventListener('keydown',e=>{if(!$('#tq').classList.contains('on'))return;e.stopImmediatePropagation();
+ if(e.key==='Escape'){e.preventDefault();tClose();return}
+ if(TG&&!TG.lock&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement.id!=='tqn'){e.preventDefault();tAnswer(+e.key-1);return}
+ if(e.key==='Tab'){const f=[...tbox().querySelectorAll('button:not(:disabled),input')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+$('#play').addEventListener('click',tOpen);
 }
+
 </script>
+<div class="tq" id="tq" role="dialog" aria-modal="true" aria-labelledby="tqt"><div class="tqbox" id="tqbox"></div></div>
 </body></html>
