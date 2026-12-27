@@ -46,12 +46,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;b
 .tqtop b{color:var(--y);font-size:18px}
 .tqbar{height:10px;background:#1d190f;border:1px solid var(--line);margin-bottom:20px;overflow:hidden}
 .tqbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0202e,var(--y) 40%,var(--c));transform-origin:left;transform:scaleX(1)}
-.tqbar i.run{transition:transform 5s linear;transform:scaleX(0)}
+.tqbar i.run{transition:transform 10s linear;transform:scaleX(0)}
 .tqsec{font:900 15px/1 Orbitron,sans-serif;color:var(--c);min-width:2.5em;text-align:right}
 .tqsec.low{color:#ff4d5a}
 .tqq{font:700 clamp(20px,3.2vw,26px)/1.3 Rajdhani,sans-serif;color:#fff4d0;margin:0 0 16px}
 .tqq em{font-style:normal;color:var(--y)}
-.tqimg{display:block;width:150px;aspect-ratio:2/3;object-fit:cover;margin:0 auto 18px;border:1px solid var(--line);filter:blur(14px) grayscale(.4);transition:filter 5s linear}
+.tqimg{display:block;width:150px;aspect-ratio:2/3;object-fit:cover;margin:0 auto 18px;border:1px solid var(--line);filter:blur(14px) grayscale(.4);transition:filter 10s linear}
 .tqimg.go{filter:blur(4px) grayscale(0)}
 .tqimg.show{filter:none;transition:filter .2s}
 .tqopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -437,7 +437,7 @@ $('#rand').addEventListener('click',()=>{const p=list.length?list:M;open(p[Math.
 window.addEventListener('hashchange',route);
 fetch('movies.json').then(r=>r.json()).then(init).catch(()=>{$('#grid').innerHTML='<div class="empty">Could not load the movie list.</div>'});
 /* ---------- Trivia ---------- */
-const TQ={N:20,PTS:5,SECS:5};let TG=null,TDB=null,TUSER=null,TUID=null,TLB=[],TLBsub=false;
+const TQ={N:20,PTS:5,SECS:10};let TG=null,TDB=null,TUSER=null,TUID=null,TLB=[],TLBsub=false;
 const tsh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const tpick=(arr,n,ok)=>{const out=[];for(const x of tsh(arr)){if(out.length>=n)break;if(ok(x,out))out.push(x)}return out.length===n?out:null};
 const TFILMS=()=>M.filter(m=>m.kind!=='tv');
@@ -483,7 +483,7 @@ function tQ(){const g=TG,q=g.qs[g.i];g.lock=false;
  <div class="tqbar" aria-hidden="true"><i id="tqbi"></i></div><p class="tqq" id="tqt">${q.q}</p>${q.img?`<img class="tqimg" id="tqimg" src="${esc(q.img)}" alt="Blurred film poster">`:''}
  <div class="tqopts" role="group" aria-labelledby="tqt">${q.o.map((o,k)=>`<button type="button" class="tqo" data-k="${k+1}" data-i="${k}">${esc(o)}</button>`).join('')}</div><p class="tqfb" id="tqfb" aria-live="polite"></p>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('#tqbi');if(b)b.classList.add('run');const im=$('#tqimg');if(im)im.classList.add('go')}));
- const t0=Date.now();g.tick=setInterval(()=>{const s=Math.max(0,TQ.SECS-(Date.now()-t0)/1000),el=$('#tqsec');if(el){el.textContent=Math.ceil(s)+'s';el.classList.toggle('low',s<=2)}},100);
+ const t0=Date.now();g.tick=setInterval(()=>{const s=Math.max(0,TQ.SECS-(Date.now()-t0)/1000),el=$('#tqsec');if(el){el.textContent=Math.ceil(s)+'s';el.classList.toggle('low',s<=3)}},100);
  g.timer=setTimeout(()=>tAnswer(-1),TQ.SECS*1000);const f=tbox().querySelector('.tqo');if(f)f.focus({preventScroll:true})}
 function tAnswer(k){const g=TG;if(!g||g.lock)return;g.lock=true;clearTimeout(g.timer);clearInterval(g.tick);const q=g.qs[g.i],bs=[...tbox().querySelectorAll('.tqo')];
  const ok=k>=0&&q.o[k]===q.a;if(ok){g.score+=TQ.PTS;g.right++}
